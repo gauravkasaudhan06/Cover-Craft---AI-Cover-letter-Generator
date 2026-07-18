@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="COVER.CRAFT AI Cover Letter Generator. Write high-quality, targeted cover letters in seconds powered by Google Gemini.">
+  <title>COVER.CRAFT | AI Cover Letter Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+  <!-- Screen Reader Announcer -->
+  <div id="a11y-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="app-container">
+    
+    <!-- Application Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <div class="logo-area">
+          <span class="logo-icon" aria-hidden="true">✦</span>
+          <h1>COVER.CRAFT</h1>
+        </div>
+        <div class="header-meta">
+          <span class="sub-text">AI Cover Letter Generator</span>
+          <span id="api-status-badge" class="badge simulation-badge" aria-live="polite">SIMULATION MODE</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <main class="main-grid">
+      
+      <!-- Input Configuration Form -->
+      <section class="form-panel" aria-labelledby="form-heading">
+        <h2 id="form-heading" class="panel-title">CANDIDATE PARAMETERS</h2>
+        
+        <form id="generator-form" novalidate>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="input-name">Candidate Name</label>
+              <input 
+                type="text" 
+                id="input-name" 
+                name="name" 
+                placeholder="e.g. Gaurav Kasaudhan" 
+                required
+                aria-describedby="name-error"
+              >
+              <span id="name-error" class="error-text" aria-live="polite"></span>
+            </div>
+            
+            <div class="form-group">
+              <label for="input-company">Target Company</label>
+              <input 
+                type="text" 
+                id="input-company" 
+                name="company" 
+                placeholder="e.g. Lenovo" 
+                required
+                aria-describedby="company-error"
+              >
+              <span id="company-error" class="error-text" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="input-role">Target Job Role</label>
+            <input 
+              type="text" 
+              id="input-role" 
+              name="role" 
+              placeholder="e.g. Junior Front-End Developer" 
+              required
+              aria-describedby="role-error"
+            >
+            <span id="role-error" class="error-text" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="input-skills">Key Skills (Comma-separated)</label>
+            <input 
+              type="text" 
+              id="input-skills" 
+              name="skills" 
+              placeholder="e.g. HTML5, CSS3, JavaScript, REST APIs, Git" 
+              required
+              aria-describedby="skills-error"
+            >
+            <span id="skills-error" class="error-text" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="input-jd">Job Description / Requirements</label>
+            <textarea 
+              id="input-jd" 
+              name="jd" 
+              rows="4" 
+              placeholder="Paste the job description details here..." 
+              required
+              aria-describedby="jd-error"
+            ></textarea>
+            <span id="jd-error" class="error-text" aria-live="polite"></span>
+          </div>
+
+          <!-- Resume PDF Upload Area -->
+          <div class="form-group">
+            <label id="upload-label">Resume PDF (Optional Context)</label>
+            <div 
+              class="upload-dropzone" 
+              id="resume-dropzone" 
+              role="button" 
+              tabindex="0"
+              aria-labelledby="upload-label"
+              aria-describedby="upload-status"
+            >
+              <input 
+                type="file" 
+                id="input-resume" 
+                name="resume" 
+                accept=".pdf" 
+                class="sr-only"
+                tabindex="-1"
+              >
+              <div class="dropzone-content">
+                <span class="upload-icon" aria-hidden="true">⤒</span>
+                <span class="dropzone-text" id="dropzone-text-prompt">Drag & drop your PDF resume here, or <span class="highlight">browse</span></span>
+                <span class="file-limits">PDF format only (Max 5MB)</span>
+              </div>
+            </div>
+            <div class="upload-status-row" id="upload-status-row">
+              <span id="upload-status" class="status-msg" aria-live="polite">No resume uploaded.</span>
+              <button type="button" id="btn-remove-resume" class="btn-text hidden" aria-label="Remove uploaded resume">REMOVE</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="btn-submit" aria-label="Generate Cover Letter">
+            GENERATE COVER LETTER
+          </button>
+        </form>
+      </section>
+
+      <!-- Output View Panel -->
+      <section class="output-panel" aria-labelledby="output-heading">
+        <div class="output-header">
+          <h2 id="output-heading" class="panel-title">GENERATED COVER LETTER</h2>
+          <div class="output-actions">
+            <button type="button" id="btn-copy" class="btn btn-secondary btn-sm" disabled aria-label="Copy letter to clipboard">
+              <span class="btn-icon" aria-hidden="true">📋</span>
+              <span id="btn-copy-text">COPY</span>
+            </button>
+            <button type="button" id="btn-download" class="btn btn-secondary btn-sm" disabled aria-label="Download cover letter as text file">
+              <span class="btn-icon" aria-hidden="true">📥</span>
+              <span>DOWNLOAD</span>
+            </button>
+            <button type="button" id="btn-clear" class="btn btn-text-danger btn-sm" aria-label="Reset generated cover letter text">
+              <span>CLEAR</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cover-letter-viewport">
+          <div class="cover-letter-output" id="output-content" tabindex="0" aria-label="Cover letter content area">
+            <!-- Default Empty State -->
+            <div class="empty-state" id="output-empty-state">
+              <span class="empty-icon" aria-hidden="true">✦</span>
+              <p class="empty-title">Awaiting Parameters</p>
+              <p class="empty-desc">Complete the candidate profile inputs and click generate to dynamically compile your customized cover letter.</p>
+            </div>
+
+            <!-- Loader State -->
+            <div class="loader-state hidden" id="output-loader-state">
+              <div class="pulse-ring"></div>
+              <p class="loader-title">Generating Cover Letter</p>
+              <p class="loader-desc">Programmatically tailoring content using Google Gemini LLM API...</p>
+            </div>
+
+            <!-- Display output letters -->
+            <div class="letter-content-area hidden" id="letter-content-area"></div>
+          </div>
+        </div>
+      </section>
+      
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-container">
+        <span>COVER.CRAFT © 2026. PROTECTED BY SECURED ENVIRONMENT PIPELINES.</span>
+        <span class="security-status" aria-hidden="true">■ SYSTEM INTEGRATED | SHA-256</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
